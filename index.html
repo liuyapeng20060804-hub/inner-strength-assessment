@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="用 42 道大白话问题，了解自己的愿力、心力、意志力、行动力、专注力、恢复力和行为惯性。">
+  <meta name="theme-color" content="#183f31">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="七维内在力量测评">
+  <meta property="og:description" content="不是给你贴标签，而是帮你找到现在最该先处理的一件事。">
+  <title>七维内在力量测评</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="intro" class="screen active">
+      <p class="eyebrow">7 DIMENSIONS · 约 6 分钟</p>
+      <h1>找到你现在<br><span>最该补的那股力量</span></h1>
+      <p class="lead">42 道大白话问题，测出愿力、心力、意志力、行动力、专注力、恢复力和业力。完成后会得到分数和一份 7 天行动方案。</p>
+
+      <div class="dimension-list" aria-label="测评维度">
+        <span>愿力</span><span>心力</span><span>意志力</span><span>行动力</span><span>专注力</span><span>恢复力</span><span>业力</span>
+      </div>
+
+      <div class="notice">
+        <strong>怎么回答更准确？</strong>
+        <p>只看最近 30 天的真实情况，不选“我希望自己是怎样”。拿不准时，选中间的“有时符合”。</p>
+      </div>
+
+      <button id="startBtn" class="primary">开始测评 <span>→</span></button>
+
+      <div class="intro-notes">
+        <p><b>关于“业力”：</b>这里只指每天重复的行为，最后形成的习惯和结果，不涉及命运或神秘力量。</p>
+        <p><b>隐私：</b>答案和结果只在你的浏览器中计算，不会上传。</p>
+      </div>
+      <p class="disclaimer">本测评用于自我观察，不是医学或心理诊断工具。</p>
+    </section>
+
+    <section id="quiz" class="screen" aria-live="polite">
+      <header class="quiz-header">
+        <button id="backBtn" class="icon-btn" aria-label="返回上一题">←</button>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span id="dimensionLabel">愿力</span><span><b id="currentNumber">1</b> / <span id="questionTotal">42</span></span></div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+      </header>
+
+      <article class="question-card">
+        <p class="question-kicker">想想最近 30 天，这句话多大程度符合你？</p>
+        <h2 id="questionText"></h2>
+        <p id="questionHint" class="question-hint"></p>
+        <div id="choices" class="choices" aria-label="符合程度">
+          <button class="choice" data-answer="1"><strong>完全不符合</strong><small>几乎从不</small></button>
+          <button class="choice" data-answer="2"><strong>不太符合</strong><small>偶尔如此</small></button>
+          <button class="choice neutral" data-answer="3"><strong>有时符合</strong><small>大约一半</small></button>
+          <button class="choice" data-answer="4"><strong>比较符合</strong><small>多数时候</small></button>
+          <button class="choice" data-answer="5"><strong>完全符合</strong><small>几乎总是</small></button>
+        </div>
+        <p class="keyboard-hint">也可以按键盘 <kbd>1</kbd>—<kbd>5</kbd> 选择</p>
+      </article>
+    </section>
+
+    <section id="result" class="screen">
+      <p class="eyebrow">YOUR CURRENT STATE</p>
+      <h1 class="result-title">你的七维力量画像</h1>
+      <div class="score-summary">
+        <div class="score-ring"><strong id="totalScore">0</strong><span>综合分</span></div>
+        <div><p id="resultLevel" class="result-level"></p><p id="resultSummary" class="result-summary"></p></div>
+      </div>
+
+      <div class="result-grid">
+        <div class="radar-card card">
+          <svg id="radar" viewBox="0 0 340 320" role="img" aria-label="七维评分雷达图"></svg>
+        </div>
+        <div id="scores" class="scores card"></div>
+      </div>
+
+      <div class="card insight-card">
+        <p class="section-label">先看结论</p>
+        <h2 id="focusTitle"></h2>
+        <p id="focusText"></p>
+      </div>
+
+      <div class="card plan-card">
+        <div class="plan-heading">
+          <div>
+            <p class="section-label">接下来怎么做</p>
+            <h2 id="planTitle">你的 7 天行动方案</h2>
+          </div>
+          <span class="plan-badge">只做一件事</span>
+        </div>
+        <p id="planWhy" class="plan-why"></p>
+        <div id="planSteps" class="plan-steps"></div>
+        <div class="checkpoint"><b>第 7 天检查：</b><span id="planCheckpoint"></span></div>
+      </div>
+
+      <details class="card detail-card">
+        <summary>七个维度分别是什么意思？</summary>
+        <div id="dimensionDetails"></div>
+      </details>
+
+      <div class="result-actions">
+        <button id="shareBtn" class="primary">分享测评</button>
+        <button id="copyBtn" class="secondary">复制我的结果</button>
+        <button id="printBtn" class="secondary">保存为 PDF</button>
+        <button id="restartBtn" class="text-button">重新测评</button>
+      </div>
+      <p class="disclaimer">分数反映的是近期状态，不是人格定论。睡眠、压力、身体状况和重大事件都会影响结果。</p>
+    </section>
+  </main>
+  <footer>七维内在力量测评 · 答案不会上传 · 可免费分享使用</footer>
+  <div id="toast" class="toast" role="status">已复制</div>
+  <script src="app.js"></script>
+</body>
+</html>

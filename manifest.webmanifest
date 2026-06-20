@@ -1,0 +1,18 @@
+{
+  "name": "七维内在力量测评",
+  "short_name": "力量测评",
+  "description": "找到你现在最该补的那股力量",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f0e7",
+  "theme_color": "#183f31",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
